@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ تحدي أبطال الكهرباء</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #2b5876 0%, #4e4376 100%);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background-color: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            max-width: 700px;
+            width: 100%;
+            padding: 30px;
+            border: 5px solid #FFD700;
+            position: relative;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 3px dashed #ddd;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+        h1 {
+            color: #ff5e62;
+            font-size: 2.5em;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        .score-board {
+            background: #222;
+            color: #FFD700;
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 1.5em;
+            font-weight: 900;
+            margin-top: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            border: 2px solid #FFD700;
+        }
+        .card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-right: 6px solid #00c6ff;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        h2 { color: #007BFF; margin-top: 0; }
+        .btn-lab {
+            display: block;
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            color: white;
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2em;
+            transition: transform 0.2s;
+            box-shadow: 0 4px 10px rgba(0,114,255,0.4);
+        }
+        .btn-lab:hover { transform: translateY(-5px); }
+        .question { margin-bottom: 25px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+        .question p { font-weight: bold; font-size: 1.1em; color: #444; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .option-btn {
+            background: #e9ecef;
+            border: 2px solid #dee2e6;
+            padding: 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1em;
+            font-weight: bold;
+            text-align: right;
+            transition: all 0.3s;
+        }
+        .option-btn:hover:not(:disabled) { background: #d3d9df; border-color: #adb5bd; }
+        .option-btn:disabled { cursor: not-allowed; opacity: 0.8; }
+        .correct { background: #d4edda !important; border-color: #28a745 !important; color: #155724; }
+        .wrong { background: #f8d7da !important; border-color: #dc3545 !important; color: #721c24; }
+        
+        .rating {
+            display: flex; flex-direction: row-reverse; justify-content: center; gap: 10px; font-size: 2.5em; margin: 10px 0;
+        }
+        .rating input { display: none; }
+        .rating label { color: #ddd; cursor: pointer; transition: color 0.2s; margin: 0; }
+        .rating input:checked ~ label, .rating label:hover, .rating label:hover ~ label { color: #FFD700; text-shadow: 0 0 10px rgba(255,215,0,0.5); }
+        
+        .btn-submit {
+            background: linear-gradient(to right, #11998e, #38ef7d);
+            color: white; border: none; padding: 18px 30px; font-size: 1.3em;
+            border-radius: 15px; cursor: pointer; width: 100%; font-weight: bold;
+            font-family: 'Cairo', sans-serif; transition: transform 0.3s;
+            box-shadow: 0 5px 15px rgba(56,239,125,0.4); margin-top: 15px;
+        }
+        .btn-submit:hover { transform: scale(1.02); }
+        
+        .student-name-input {
+            width: 100%;
+            padding: 12px;
+            font-size: 1.1em;
+            border: 2px solid #007BFF;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-family: 'Cairo', sans-serif;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>⚡ تحدي أبطال الكهرباء ⚡</h1>
+        <p>افتح محاكاة PhET، أجرِ تجاربك، وأجب عن الأسئلة لتجمع المصابيح!</p>
+        <div class="score-board">
+            المصابيح التي جمعتها: <span id="scoreDisplay">0</span> 💡
+        </div>
+    </div>
+
+    <div class="card" style="border-color: #ff5e62;">
+        <h2>🎮 الخطوة 1: ادخل إلى المختبر</h2>
+        <p>استخدم المحاكاة للتأكد من إجاباتك! (الجهد من 0.1 إلى 9V، والمقاومة من 10 إلى 1000Ω).</p>
+        <a href="https://phet.colorado.edu/ar_SA/simulations/ohms-law" target="_blank" class="btn-lab">🔬 افتح مختبر PhET من هنا</a>
+    </div>
+
+    <div class="card" style="border-color: #FFD700;">
+        <h2>🧠 الخطوة 2: اجمع المصابيح (مسابقة التحدي)</h2>
+        
+        <div class="question" id="q1">
+            <p>1. حسب قانون أوم، إذا قمنا بزيادة الجهد (V) مع إبقاء المقاومة (R) ثابتة، ماذا يحدث لشدة التيار (I)؟</p>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer(1, false, this)">تقل شدة التيار</button>
+                <button class="option-btn" onclick="checkAnswer(1, true, this)">تزداد شدة التيار</button>
+                <button class="option-btn" onclick="checkAnswer(1, false, this)">تبقى ثابتة لا تتغير</button>
+            </div>
+        </div>
+
+        <div class="question" id="q2">
+            <p>2. في الدائرة الكهربائية الموصلة <strong>على التوالي</strong>، كيف تتوزع شدة التيار (I)؟</p>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer(2, false, this)">تكون مختلفة عند كل مقاومة</button>
+                <button class="option-btn" onclick="checkAnswer(2, true, this)">تكون متساوية في جميع أجزاء الدائرة</button>
+                <button class="option-btn" onclick="checkAnswer(2, false, this)">تساوي صفر دائماً</button>
+            </div>
+        </div>
+
+        <div class="question" id="q3">
+            <p>3. تحدي المحاكاة: اضبط الجهد على أعلى قيمة (9 فولط) والمقاومة على (100 أوم). كم تبلغ شدة التيار؟</p>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer(3, false, this)">900 أمبير</button>
+                <button class="option-btn" onclick="checkAnswer(3, false, this)">0.9 أمبير</button>
+                <button class="option-btn" onclick="checkAnswer(3, true, this)">0.09 أمبير (أو 90 ميلي أمبير)</button>
+            </div>
+        </div>
+
+        <div class="question" id="q4">
+            <p>4. تحدي الشحنة: إذا كان التيار المار في دائرتك هو 0.5 أمبير، واستمر بالتدفق لمدة 20 ثانية (t). كم تبلغ الشحنة (q)؟</p>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer(4, true, this)">10 كولون</button>
+                <button class="option-btn" onclick="checkAnswer(4, false, this)">40 كولون</button>
+                <button class="option-btn" onclick="checkAnswer(4, false, this)">0.025 كولون</button>
+            </div>
+        </div>
+
+        <div class="question" id="q5">
+            <p>5. تحدي الميلي أمبير: اضبط المحاكاة على جهد 5 فولط وأقل مقاومة ممكنة (10 أوم). التيار بوحدة "الأمبير" هو 0.5A، فكم يساوي بوحدة "الميلي أمبير (mA)" كما يظهر في الشاشة؟</p>
+            <div class="options">
+                <button class="option-btn" onclick="checkAnswer(5, false, this)">50 mA</button>
+                <button class="option-btn" onclick="checkAnswer(5, true, this)">500 mA</button>
+                <button class="option-btn" onclick="checkAnswer(5, false, this)">5000 mA</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card" style="border-color: #28a745;">
+        <h2>⭐ الخطوة 3: إرسال النتيجة</h2>
+        <input type="text" id="studentName" class="student-name-input" placeholder="اكتب اسمك الثلاثي هنا..." required>
+        
+        <p style="text-align: center; font-weight: bold;">ما مدى استمتاعك واستفادتك من اللعبة؟</p>
+        <div class="rating">
+            <input type="radio" name="star" id="star5" value="5"><label for="star5">★</label>
+            <input type="radio" name="star" id="star4" value="4"><label for="star4">★</label>
+            <input type="radio" name="star" id="star3" value="3"><label for="star3">★</label>
+            <input type="radio" name="star" id="star2" value="2"><label for="star2">★</label>
+            <input type="radio" name="star" id="star1" value="1"><label for="star1">★</label>
+        </div>
+    </div>
+
+    <form id="hiddenForm" action="https://formsubmit.co/1002237392@tzfonet.org.il" method="POST" style="display: none;">
+        <input type="hidden" name="_subject" value="نتيجة جديدة - تحدي أبطال الكهرباء">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="اسم_الطالب" id="formName">
+        <input type="hidden" name="النتيجة_من_5" id="formScore">
+        <input type="hidden" name="تقييم_الفعالية" id="formRating">
+    </form>
+
+    <button class="btn-submit" onclick="submitData()">📨 إرسال نتيجتي للمعلمة</button>
+</div>
+
+<script>
+    let score = 0;
+    let answeredQuestions = [false, false, false, false, false, false]; 
+
+    function checkAnswer(qNumber, isCorrect, btnElement) {
+        if (answeredQuestions[qNumber]) return; 
+        
+        answeredQuestions[qNumber] = true;
+        let optionsDiv = btnElement.parentElement;
+        let allButtons = optionsDiv.querySelectorAll('.option-btn');
+        
+        allButtons.forEach(btn => btn.disabled = true);
+
+        if (isCorrect) {
+            btnElement.classList.add('correct');
+            score++;
+            document.getElementById('scoreDisplay').innerText = score;
+        } else {
+            btnElement.classList.add('wrong');
+            allButtons.forEach(btn => {
+                if (btn.getAttribute('onclick').includes('true')) {
+                    btn.style.border = '3px solid #28a745';
+                    btn.style.color = '#28a745';
+                }
+            });
+        }
+    }
+
+    function submitData() {
+        // التحقق من الإجابة على جميع الأسئلة
+        let allAnswered = true;
+        for(let i = 1; i <= 5; i++) {
+            if(!answeredQuestions[i]) allAnswered = false;
+        }
+
+        if(!allAnswered) {
+            alert("يا بطل، يجب عليك الإجابة على جميع الأسئلة الـ 5 قبل الإرسال! 🦸‍♂️");
+            return;
+        }
+
+        // التحقق من كتابة الاسم
+        const studentName = document.getElementById('studentName').value;
+        if(studentName.trim() === "") {
+            alert("الرجاء كتابة اسمك قبل إرسال النتيجة!");
+            return;
+        }
+
+        // جلب التقييم
+        const ratingEle = document.querySelector('input[name="star"]:checked');
+        const rating = ratingEle ? ratingEle.value : 'لم يتم التقييم';
+
+        // تعبئة النموذج المخفي بالبيانات
+        document.getElementById('formName').value = studentName;
+        document.getElementById('formScore').value = score + " مصابيح";
+        document.getElementById('formRating').value = rating + " نجوم";
+
+        // إرسال النموذج فعلياً
+        document.getElementById('hiddenForm').submit();
+    }
+</script>
+
+</body>
+</html>
